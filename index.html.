@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Opportunity</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  text-align: center;
+}
+header {
+  padding: 60px 20px;
+  background: #172b46;
+}
+h1 { font-size: 38px; }
+p { color: #cbd5e1; line-height: 1.6; }
+section { padding: 35px 20px; }
+button {
+  background: #16a34a;
+  color: white;
+  padding: 15px 25px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 17px;
+}
+footer { padding: 25px; color: #94a3b8; }
+</style>
+</head>
+<body>
+<header>
+<h1>My Opportunity</h1>
+<p>Building something bigger, one opportunity at a time.</p>
+</header>
+<section>
+<h2>Welcome</h2>
+<p>This is a place to connect, create opportunities, and turn ideas into something real.</p>
+</section>
+<section>
+<h2>Get Involved</h2>
+<p>Have an idea or want to work together?</p>
+<p>Let's connect and build something worthwhile.</p>
+</section>
+<footer>
+© 2026 My Opportunity
+</footer>
+</body>
+</html>
