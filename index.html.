@@ -1,29 +1,160 @@
-<title>IdentityGuard | Protect Your Identity</title> <style> * {box-sizing:border-box;} body { margin:0; font-family:Arial,sans-serif; background:#f4f7fb; color:#17243a; } header { background:#102747; color:white; padding:25px 20px; text-align:center; } .logo { font-size:30px; font-weight:bold; } nav {margin-top:18px;} nav a { color:white; text-decoration:none; margin:0 12px; } .hero { text-align:center; padding:75px 20px; background:#173e69; color:white; } .hero h1 {font-size:38px;} .hero p { font-size:18px; line-height:1.6; } .btn { display:inline-block; background:#16a085; color:white; padding:15px 25px; border-radius:6px; text-decoration:none; margin-top:15px; font-weight:bold; } section { max-width:950px; margin:auto; padding:45px 20px; } h2 {color:#173e69;} .services { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; } .card { background:white; padding:25px; border-radius:10px; box-shadow:0 3px 12px #00000010; } .card h3 {color:#16a085;} footer { background:#102747; color:white; text-align:center; padding:25px; } </style>
-🛡️ IdentityGuard
-About Services Contact
-Protect What Makes You, YOU.
-Your identity matters. Your privacy matters.
-Take control of your digital identity with IdentityGuard.
 
-Explore Our Services
-About IdentityGuard
-IdentityGuard is dedicated to helping people understand identity protection, online privacy, and personal security. Our goal is to make protecting your identity easier and more accessible.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IdentityGuard - Free Identity Check</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5fb;
+  color: #17243a;
+}
+header {
+  background: #10294b;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
+header h1 { margin: 0; }
+main {
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px #0001;
+}
+h2 { color: #174d83; }
+.question {
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+}
+label { display: block; margin: 9px 0; }
+button {
+  width: 100%;
+  padding: 15px;
+  background: #1769aa;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  font-size: 17px;
+  margin-top: 20px;
+}
+#result {
+  display: none;
+  margin-top: 25px;
+  padding: 18px;
+  background: #eaf4ff;
+  border-radius: 9px;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #667;
+}
+</style>
+</head>
+<body>
 
-What We Offer
-Identity Protection
-Learn how to protect your personal information and reduce identity theft risks.
+<header>
+<h1>🛡️ IdentityGuard</h1>
+<p>Your identity. Your privacy. Your protection.</p>
+</header>
 
-Privacy Awareness
-Understand how your personal information is shared and used online.
+<main>
+<h2>Free Identity Risk Check</h2>
+<p>Answer these questions to receive a basic personal security checklist.</p>
 
-Security Guidance
-Get practical guidance for protecting your accounts and digital presence.
+<form id="checkForm">
 
-Contact Us
-Interested in learning more about IdentityGuard?
+<div class="question">
+<strong>1. Do you use different passwords for important accounts?</strong>
+<label><input type="radio" name="q1" value="0" required> Yes</label>
+<label><input type="radio" name="q1" value="2"> No</label>
+<label><input type="radio" name="q1" value="1"> Not sure</label>
+</div>
 
-Email: Contact IdentityGuard
+<div class="question">
+<strong>2. Do you have two-factor authentication enabled?</strong>
+<label><input type="radio" name="q2" value="0" required> Yes</label>
+<label><input type="radio" name="q2" value="2"> No</label>
+<label><input type="radio" name="q2" value="1"> Not sure</label>
+</div>
 
-© 2026 IdentityGuard. All Rights Reserved.
+<div class="question">
+<strong>3. Have you checked your credit reports recently?</strong>
+<label><input type="radio" name="q3" value="0" required> Yes</label>
+<label><input type="radio" name="q3" value="2"> No</label>
+<label><input type="radio" name="q3" value="1"> Not sure</label>
+</div>
 
-Protecting Privacy. Building Trust.
+<div class="question">
+<strong>4. Do you regularly check your bank accounts for unfamiliar activity?</strong>
+<label><input type="radio" name="q4" value="0" required> Yes</label>
+<label><input type="radio" name="q4" value="2"> No</label>
+<label><input type="radio" name="q4" value="1"> Not sure</label>
+</div>
+
+<div class="question">
+<strong>5. Do you know how to recognize phishing messages?</strong>
+<label><input type="radio" name="q5" value="0" required> Yes</label>
+<label><input type="radio" name="q5" value="2"> No</label>
+<label><input type="radio" name="q5" value="1"> Not sure</label>
+</div>
+
+<button type="submit">Check My Identity Safety</button>
+</form>
+
+<div id="result" aria-live="polite"></div>
+
+<p><small>Privacy notice: Your answers are processed in your browser and are not sent to a server. This is an educational self-assessment, not a credit check, identity verification, or dark-web scan.</small></p>
+</main>
+
+<footer>
+<p>© 2026 IdentityGuard</p>
+<p>Protecting your digital future.</p>
+</footer>
+
+<script>
+document.getElementById("checkForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const form = new FormData(this);
+  let score = 0;
+
+  for (let i = 1; i <= 5; i++) {
+    score += Number(form.get("q" + i));
+  }
+
+  let level;
+  let advice;
+
+  if (score <= 2) {
+    level = "Good Security Habits";
+    advice = "Keep your passwords unique, maintain two-factor authentication, and continue monitoring your accounts.";
+  } else if (score <= 6) {
+    level = "Some Areas Need Attention";
+    advice = "Review your passwords, enable two-factor authentication, and check your credit reports and bank activity.";
+  } else {
+    level = "Security Improvements Recommended";
+    advice = "Start by securing important accounts, changing reused passwords, enabling two-factor authentication, and reviewing your financial accounts.";
+  }
+
+  document.getElementById("result").style.display = "block";
+  document.getElementById("result").innerHTML =
+    "<h2>Your Identity Safety Results</h2>" +
+    "<h3>" + level + "</h3>" +
+    "<p>" + advice + "</p>" +
+    "<p><strong>Your self-check score:</strong> " + score + " / 10</p>" +
+    "<p>This score reflects your answers, not whether your identity has been compromised.</p>" +
+    "<button type='button' onclick='location.reload()'>Take Check Again</button>";
+
+  document.getElementById("result").scrollIntoView({behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>
